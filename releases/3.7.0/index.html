@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GW Observer 3.7.0 Release Notes</title>
+<meta name="description" content="GW Observer 3.7.0 brings a redesigned Library with new Statistics and Map pages, updated Lord damage scoring with a full breakdown, a no-spoiler mode, a search bar and tours, and livelier guild halls.">
+<link rel="icon" href="/assets/favicon.ico" type="image/x-icon">
+<meta name="theme-color" content="#e0b563">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="GW Observer 3.7.0 Release Notes">
+<meta property="og:description" content="GW Observer 3.7.0 brings a redesigned Library with new Statistics and Map pages, updated Lord damage scoring with a full breakdown, a no-spoiler mode, a search bar and tours, and livelier guild halls.">
+<meta property="og:url" content="https://gwobserver.com/releases/3.7.0/">
+<meta property="og:image" content="https://gwobserver.com/assets/og-image.jpg">
+<meta property="og:site_name" content="GW Observer">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GW Observer 3.7.0 Release Notes">
+<meta name="twitter:description" content="GW Observer 3.7.0 brings a redesigned Library with new Statistics and Map pages, updated Lord damage scoring with a full breakdown, a no-spoiler mode, a search bar and tours, and livelier guild halls.">
+<meta name="twitter:image" content="https://gwobserver.com/assets/og-image.jpg">
+<style>
+  :root{
+    --bg:#0f0f10;
+    --surface:#161619;
+    --surface-2:#1c1c20;
+    --line:#2a2a30;
+    --line-soft:#212127;
+    --text:#e9e7e4;
+    --muted:#98938c;
+    --dim:#6f6a64;
+    --gold:#e0b563;
+    --gold-dim:#8a6f3c;
+    --verified:#7fb069;
+    --inferred:#e0b563;
+    --maxw:1000px;
+    --wide:1180px;
+    --shot:1400px; /* dense 1600px app shots need close to native width to read */
+  }
+
+  *{box-sizing:border-box}
+
+  html{ -webkit-text-size-adjust:100% }
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font:16px/1.62 "Segoe UI", Inter, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .wrap{ max-width:var(--wide); margin:0 auto; padding:0 28px 96px }
+  .col{ max-width:var(--maxw); margin-left:auto; margin-right:auto }
+
+  a{ color:var(--gold); text-decoration:none }
+  a:hover{ text-decoration:underline }
+
+  /* ---------- masthead ---------- */
+
+  header.mast{
+    max-width:var(--wide);
+    margin:0 auto;
+    padding:72px 28px 40px;
+  }
+  .eyebrow{
+    font-size:12px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--gold-dim);
+    font-weight:600;
+    margin:0 0 18px;
+  }
+  h1{
+    margin:0;
+    font-size:clamp(38px,6vw,62px);
+    line-height:1.04;
+    letter-spacing:-.02em;
+    font-weight:650;
+  }
+  h1 .ver{ color:var(--gold) }
+  .lede{
+    max-width:64ch;
+    margin:24px 0 0;
+    font-size:19px;
+    line-height:1.6;
+    color:#cfcac4;
+  }
+
+  .baseline{
+    max-width:var(--maxw);
+    margin:36px auto 0;
+    padding:18px 22px;
+    background:linear-gradient(180deg,rgba(224,181,99,.09),rgba(224,181,99,.03));
+    border:1px solid rgba(224,181,99,.28);
+    border-radius:10px;
+    font-size:15px;
+    color:#ddd7cf;
+  }
+  .baseline strong{ color:var(--gold) }
+  .baseline p{ margin:0 }
+  .baseline p + p{ margin-top:8px; color:var(--muted) }
+
+  /* ---------- hero shot ---------- */
+
+  figure{ margin:0 }
+
+  .hero{
+    max-width:var(--shot);
+    margin:52px auto 0;
+    padding:0 28px;
+  }
+  .shot{
+    display:block;
+    width:100%;
+    height:auto;
+    border:1px solid var(--line);
+    border-radius:10px;
+    background:#000;
+  }
+  .screenshot-link{ display:block; border-radius:10px }
+  .screenshot-link:focus-visible{ outline:2px solid var(--gold); outline-offset:5px }
+  figcaption{
+    margin-top:11px;
+    font-size:13.5px;
+    color:var(--dim);
+    line-height:1.5;
+  }
+
+  /* ---------- table of contents ---------- */
+
+  nav.toc{
+    max-width:var(--maxw);
+    margin:64px auto 0;
+    padding:22px 24px;
+    background:var(--surface);
+    border:1px solid var(--line-soft);
+    border-radius:10px;
+  }
+  nav.toc h2{
+    margin:0 0 14px;
+    font-size:12px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--dim);
+    font-weight:600;
+    border:0;
+    padding:0;
+  }
+  nav.toc ol{
+    margin:0; padding:0; list-style:none;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+    gap:8px 28px;
+    counter-reset:toc;
+  }
+  nav.toc li{ counter-increment:toc; font-size:15px }
+  nav.toc li::before{
+    content:counter(toc,decimal-leading-zero);
+    color:var(--gold-dim);
+    font-variant-numeric:tabular-nums;
+    margin-right:10px;
+    font-size:12.5px;
+  }
+  nav.toc a{ color:#d6d1cb }
+  nav.toc a:hover{ color:var(--gold) }
+
+  /* ---------- sections ---------- */
+
+  section{ max-width:var(--maxw); margin:0 auto; padding-top:76px }
+
+  h2{
+    margin:0 0 6px;
+    font-size:13px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--gold);
+    font-weight:650;
+  }
+  .rule{
+    height:1px;
+    background:linear-gradient(90deg,var(--gold-dim),var(--line) 42%,transparent);
+    margin:0 0 34px;
+  }
+
+  h3{
+    margin:46px 0 10px;
+    font-size:25px;
+    line-height:1.25;
+    letter-spacing:-.01em;
+    font-weight:620;
+  }
+  section > h3:first-of-type{ margin-top:0 }
+  h3 .key{
+    display:inline-block;
+    margin-left:10px;
+    padding:3px 9px;
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:.04em;
+    color:var(--gold);
+    background:rgba(224,181,99,.1);
+    border:1px solid rgba(224,181,99,.3);
+    border-radius:5px;
+    vertical-align:middle;
+    font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+  }
+
+  p{ margin:0 0 14px; color:#d8d3cd }
+  p:last-child{ margin-bottom:0 }
+  strong{ color:var(--text); font-weight:620 }
+
+  .note{ color:var(--muted); font-size:15px }
+
+  /* body figures */
+
+  .fig{ margin:26px 0 0 }
+  .fig.wide{
+    /* never narrower than the column, never under the scrollbar */
+    --w:min(var(--shot), max(100%, 100vw - 56px));
+    width:var(--w);
+    margin-left:calc((100% - var(--w)) / 2);
+  }
+  .fig.narrow{ max-width:560px }
+  .fig-2{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+    margin:26px 0 0;
+  }
+  @media (max-width:760px){ .fig-2{ grid-template-columns:1fr } }
+
+  /* ---------- trust cards ---------- */
+
+  .trust{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+    margin:24px 0 0;
+  }
+  @media (max-width:760px){ .trust{ grid-template-columns:1fr } }
+
+  .card{
+    background:var(--surface);
+    border:1px solid var(--line-soft);
+    border-radius:10px;
+    padding:20px 22px 22px;
+  }
+  .card.verified{ border-top:2px solid var(--verified) }
+  .card.inferred{ border-top:2px solid var(--inferred) }
+
+  .card h4{
+    margin:0 0 4px;
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    font-weight:650;
+  }
+  .card.verified h4{ color:var(--verified) }
+  .card.inferred h4{ color:var(--inferred) }
+  .card .sub{
+    margin:0 0 16px;
+    font-size:13.5px;
+    color:var(--dim);
+    line-height:1.5;
+  }
+  .card ul{ margin:0; padding:0; list-style:none }
+  .card li{ padding:10px 0; border-top:1px solid var(--line-soft); font-size:15px; line-height:1.55 }
+  .card li:first-child{ border-top:0; padding-top:0 }
+  .card li b{ display:block; color:var(--text); font-weight:600; margin-bottom:1px }
+  .card li span{ color:var(--muted); font-size:14.5px }
+
+  /* ---------- lists ---------- */
+
+  ul.plain{ margin:0 0 14px; padding-left:0; list-style:none }
+  ul.plain li{
+    position:relative;
+    padding:5px 0 5px 20px;
+    color:#d8d3cd;
+  }
+  ul.plain li::before{
+    content:"";
+    position:absolute;
+    left:2px; top:14px;
+    width:5px; height:5px;
+    border-radius:50%;
+    background:var(--gold-dim);
+  }
+  ul.plain ul{ margin:6px 0 0; padding-left:0; list-style:none }
+  ul.plain ul li{ color:var(--muted); font-size:15px }
+  ul.plain ul li::before{ background:var(--dim); width:4px; height:4px; top:15px }
+
+  .fixes{
+    margin:20px 0 0;
+    padding:0;
+    list-style:none;
+    columns:2;
+    column-gap:38px;
+  }
+  @media (max-width:760px){ .fixes{ columns:1 } }
+  .fixes li{
+    break-inside:avoid;
+    padding:9px 0 9px 22px;
+    position:relative;
+    font-size:15px;
+    color:#d3cec8;
+    border-bottom:1px solid var(--line-soft);
+  }
+  .fixes li::before{
+    content:"";
+    position:absolute; left:0; top:16px;
+    width:9px; height:2px;
+    background:var(--gold-dim);
+  }
+
+  /* ---------- footer ---------- */
+
+  footer{
+    max-width:var(--maxw);
+    margin:96px auto 0;
+    padding-top:28px;
+    border-top:1px solid var(--line-soft);
+    color:var(--dim);
+    font-size:14px;
+  }
+  footer p{ color:var(--dim); margin:0 0 6px }
+
+  /* ---------- site chrome ---------- */
+
+  .back{
+    display:inline-block;
+    margin:0 0 28px;
+    font-size:13.5px;
+    color:var(--dim);
+    letter-spacing:.02em;
+  }
+  .back:hover{ color:var(--gold); text-decoration:none }
+
+  .mast-actions{
+    max-width:var(--maxw);
+    margin:28px auto 0;
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    padding:11px 24px;
+    border-radius:6px;
+    font-size:14.5px;
+    font-weight:600;
+    letter-spacing:.01em;
+    transition:background .2s, border-color .2s, color .2s;
+  }
+  .btn:hover{ text-decoration:none }
+  .btn-primary{ background:var(--gold); color:#17140d }
+  .btn-primary:hover{ background:#eec87c; color:#17140d }
+  .btn-outline{ border:1px solid var(--line); color:var(--text) }
+  .btn-outline:hover{ border-color:var(--gold-dim); color:var(--gold) }
+
+  footer .legal{
+    margin-top:20px;
+    max-width:76ch;
+    font-size:11.5px;
+    line-height:1.55;
+    color:var(--dim);
+    opacity:.7;
+  }
+
+  @media print{
+    body{ background:#fff; color:#111 }
+    .shot{ border-color:#ccc }
+    nav.toc, .back, .mast-actions{ display:none }
+    section{ padding-top:32px; break-inside:avoid }
+  }
+
+  .stats{ max-width:var(--maxw); margin:56px auto 0; display:grid; grid-template-columns:repeat(4,1fr); gap:1px;
+    background:var(--line-soft); border:1px solid var(--line-soft); border-radius:10px; overflow:hidden }
+  .stats div{ background:var(--surface); padding:20px 22px }
+  .stats b{ display:block; font-size:30px; font-weight:650; color:var(--gold); line-height:1.1; font-variant-numeric:tabular-nums }
+  .stats span{ display:block; margin-top:6px; font-size:13.5px; color:var(--muted); line-height:1.45 }
+  @media (max-width:760px){ .stats{ grid-template-columns:1fr 1fr } }
+  .story{ margin:4px 0 0; padding:4px 0 4px 24px; border-left:2px solid var(--gold-dim) }
+  .story p{ font-size:17.5px; line-height:1.7; color:#ddd7cf }
+  ul.plain li strong .key, ul.plain .key{ display:inline-block; padding:1px 7px; font-size:12px; color:var(--gold);
+    background:rgba(224,181,99,.1); border:1px solid rgba(224,181,99,.3); border-radius:5px; font-family:ui-monospace,Consolas,monospace }
+  .fig.mid{ max-width:900px; margin-left:auto; margin-right:auto }
+  .ico{ width:32px; height:32px; vertical-align:middle; margin-right:10px; border:1px solid var(--line); border-radius:3px }
+  .ico.sm{ width:22px; height:22px; margin:0 4px 0 2px; vertical-align:-5px }
+  .key{ display:inline-block; padding:1px 7px; font-size:12px; color:var(--gold);
+    background:rgba(224,181,99,.1); border:1px solid rgba(224,181,99,.3); border-radius:5px; font-family:ui-monospace,Consolas,monospace }
+  /* text marks: same colour as the box drawn on the screenshot */
+  .hl{ text-decoration-line:underline; text-decoration-style:dotted; text-decoration-thickness:2px; text-underline-offset:5px }
+  .hl-red{ text-decoration-color:#ff4d4f; text-shadow:0 0 12px rgba(255,77,79,.55) }
+  .hl-gold{ text-decoration-color:#ffc53d; text-shadow:0 0 12px rgba(255,197,61,.5) }
+  .hl-cyan{ text-decoration-color:#40c4ff; text-shadow:0 0 12px rgba(64,196,255,.55) }
+  .hl-green{ text-decoration-color:#52e07a; text-shadow:0 0 12px rgba(82,224,122,.5) }
+  .hl-magenta{ text-decoration-color:#ff6bd6; text-shadow:0 0 12px rgba(255,107,214,.55) }
+
+  .hl{ cursor:default; border-radius:3px; transition:background .2s, text-shadow .2s }
+  .hl.on{ color:#fff }
+  .hl-red.on{ background:rgba(255,77,79,.16); text-shadow:0 0 14px rgba(255,77,79,.9) }
+  .hl-gold.on{ background:rgba(255,197,61,.14); text-shadow:0 0 14px rgba(255,197,61,.9) }
+  .hl-cyan.on{ background:rgba(64,196,255,.16); text-shadow:0 0 14px rgba(64,196,255,.9) }
+  .hl-green.on{ background:rgba(82,224,122,.14); text-shadow:0 0 14px rgba(82,224,122,.9) }
+  .hl-orange{ text-decoration-color:#ff8a3d; text-shadow:0 0 12px rgba(255,138,61,.5) }
+  .hl-orange.on{ background:rgba(255,138,61,.16); text-shadow:0 0 14px rgba(255,138,61,.9) }
+  .hl-magenta.on{ background:rgba(255,107,214,.16); text-shadow:0 0 14px rgba(255,107,214,.9) }
+
+  /* boxes drawn over the screenshots */
+  .shotbox{ position:relative }
+  .box{ position:absolute; border:2px solid var(--c); border-radius:6px; pointer-events:none;
+    box-shadow:0 0 8px var(--g), inset 0 0 6px var(--g); transition:box-shadow .2s, border-width .2s, background .2s }
+  .box.on{ border-width:3px; background:var(--f); box-shadow:0 0 22px 4px var(--c), inset 0 0 14px var(--g) }
+  .c-red{ --c:#ff4d4f; --g:rgba(255,77,79,.6); --f:rgba(255,77,79,.10) }
+  .c-gold{ --c:#ffc53d; --g:rgba(255,197,61,.55); --f:rgba(255,197,61,.10) }
+  .c-cyan{ --c:#40c4ff; --g:rgba(64,196,255,.6); --f:rgba(64,196,255,.10) }
+  .c-green{ --c:#52e07a; --g:rgba(82,224,122,.55); --f:rgba(82,224,122,.10) }
+  .c-magenta{ --c:#ff6bd6; --g:rgba(255,107,214,.6); --f:rgba(255,107,214,.10) }
+  .c-orange{ --c:#ff8a3d; --g:rgba(255,138,61,.6); --f:rgba(255,138,61,.10) }
+  .box-label{ position:absolute; left:calc(100% + 8px); top:50%; transform:translateY(-50%); white-space:nowrap;
+    background:var(--c); color:#17140d; font-size:12px; font-weight:650; padding:2px 9px; border-radius:10px;
+    box-shadow:0 0 10px var(--g) }
+
+  /* portrait shot beside its text */
+  .side{ --w:min(var(--wide) - 56px, 100vw - 56px); width:var(--w); margin-left:calc((100% - var(--w)) / 2);
+    display:grid; grid-template-columns:minmax(0,1fr) 620px; gap:36px; align-items:start }
+  .side .fig{ margin:0 }
+  @media (max-width:980px){ .side{ grid-template-columns:1fr } }
+
+  /* skill rules */
+  .rules{ margin:14px 0 0; padding:0; list-style:none }
+  .rules li{ display:flex; gap:12px; align-items:flex-start; padding:9px 0; border-bottom:1px solid var(--line-soft); font-size:15px; color:#d3cec8 }
+  .rules li img{ width:28px; height:28px; flex:none; border:1px solid var(--line); border-radius:3px; margin-top:1px }
+  .rules li b{ color:var(--text); font-weight:600 }
+  .rules li .was{ display:block; margin-top:2px; font-size:13.5px; color:var(--dim) }
+  p.was{ font-size:13.5px; color:var(--dim); margin:6px 0 0 }
+  .chips{ display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 4px }
+  .chip{ display:inline-flex; align-items:center; gap:7px; padding:3px 11px 3px 3px; background:var(--surface);
+    border:1px solid var(--line-soft); border-radius:6px; font-size:14px; color:#d8d3cd }
+  .chip img{ width:24px; height:24px; border-radius:3px }
+  .rules.scores li{ align-items:baseline }
+  .rules + p{ margin-top:14px }
+  .pts{ flex:none; min-width:52px; text-align:center; padding:1px 8px; border-radius:6px; font-weight:650; font-size:14px;
+    font-variant-numeric:tabular-nums }
+  .pts.plus{ color:#52e07a; background:rgba(82,224,122,.1); border:1px solid rgba(82,224,122,.3) }
+  .pts.minus{ color:#ff6b6b; background:rgba(255,77,79,.1); border:1px solid rgba(255,77,79,.3) }
+  .pts.zero{ color:var(--muted, #a9a39b); background:rgba(255,255,255,.04); border:1px solid var(--line-soft) }
+    --open:#8c8fa6; --open-wash:rgba(140,143,166,.13); --gold-wash:rgba(224,181,99,.09); --gold-edge:rgba(224,181,99,.28);
+    --mono:ui-monospace, SFMono-Regular, Consolas, monospace }
+    background:var(--surface); border:1px solid var(--line-soft); border-radius:10px; font-size:17px }
+    border:1px solid var(--line); background:var(--surface-2); white-space:nowrap; max-width:100% }
+  @media (max-width:520px){
+  }
+  .fig.small{ max-width:420px }
+  .fig.medium{ max-width:720px }
+  .fig + p, .fig + ul, .fig + .fig{ margin-top:26px }
+  h4.sub{ margin:30px 0 4px; font-size:17px; font-weight:620; color:var(--text) }
+  .ico.svg{ border:0; border-radius:0 }
+  .ico.flat{ border:0; border-radius:0 }
+  .fig.flag{ max-width:300px; float:right; margin:0 0 18px 32px }
+  @media (max-width:760px){ .fig.flag{ float:none; margin:26px auto 0 } }
+  .clear{ clear:both }
+
+  .hl-violet{ text-decoration-color:#b388ff; text-shadow:0 0 12px rgba(179,136,255,.55) }
+  .hl-violet.on{ background:rgba(179,136,255,.16); text-shadow:0 0 14px rgba(179,136,255,.9) }
+  .c-violet{ --c:#b388ff; --g:rgba(179,136,255,.6); --f:rgba(179,136,255,.10) }
+  .fig-2 .fig{ margin:0 }
+  .fig-2.wide2{ --w:min(var(--shot), max(100%, 100vw - 56px)); width:var(--w); margin-left:calc((100% - var(--w)) / 2) }
+  section > .fig-2 + h3, section > .fig + h3{ margin-top:56px }
+  .stats b small{ font-size:15px; color:var(--muted); font-weight:600; margin-left:4px }
+  .lead-in{ font-size:17.5px; line-height:1.7; color:#ddd7cf }
+</style>
+</head>
+<body>
+<header class="mast">
+  <a class="back" href="/">&larr; GW Observer</a>
+  <p class="eyebrow">Release notes</p>
+  <h1>Guild Wars Observer <span class="ver">3.7.0</span></h1>
+  <p class="lede">This update adds a redesigned Library, updated Lord damage calculation, a no-spoiler mode, and improved guild hall visuals.</p>
+
+  <div class="mast-actions">
+    <a class="btn btn-primary" href="https://github.com/MC92-hash/GuildWarsObserver/releases/download/v3.7.0/GWObserver.zip">Download 3.7.0</a>
+    <a class="btn btn-outline" href="/">Back to gwobserver.com</a>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="stats">
+    <div><b>3</b><span>Library pages per match: Builds, Statistics and Map</span></div>
+    <div><b>8</b><span>roster slots per team, henchmen included</span></div>
+    <div><b>16</b><span>guild halls with new animations and effects</span></div>
+    <div><b>Ctrl+F</b><span>finds any panel in the replay window</span></div>
+  </div>
+
+  <nav class="toc" aria-label="Contents">
+    <h2>In this update</h2>
+    <ol>
+      <li><a href="#library">The new Library</a></li>
+      <li><a href="#stats">Statistics page</a></li>
+      <li><a href="#spoilers">No-spoiler mode</a></li>
+      <li><a href="#lord">Lord damage</a></li>
+      <li><a href="#tours">Tours and search</a></li>
+      <li><a href="#halls">Guild halls</a></li>
+      <li><a href="#flux">December Flux: Parting Gift</a></li>
+      <li><a href="#other">Other improvements</a></li>
+    </ol>
+  </nav>
+
+  <section id="library">
+    <h2>The new Library</h2>
+    <div class="rule"></div>
+    <p class="lead-in">The Library has a more modern look to make matches easier to find. It includes <span class="hl hl-gold" data-box="library.toolbar" tabindex="0">search and Favorites</span>, <span class="hl hl-cyan" data-box="library.filters" tabindex="0">filters</span>, map thumbnails and team builds. <span class="hl hl-green" data-box="library.row" tabindex="0">Select a match</span> to see its details: <span class="hl hl-magenta" data-box="library.lord" tabindex="0">Lord damage</span>, <span class="hl hl-orange" data-box="library.rosters" tabindex="0">both rosters</span> with henchmen and capes, voice comms and buttons to copy builds.</p>
+    <figure class="fig wide">
+      <div class="shotbox">
+      <a class="screenshot-link" href="../../assets/releases/3.7.0/library.png" target="_blank" rel="noopener" aria-label="Open screenshot at full size: The new Library page: toolbar, filters, a match list with both teams&#x27; elite skills and map thumbnails, and the selected match&#x27;s details with both rosters">
+        <img class="shot" loading="lazy" src="../../assets/releases/3.7.0/library.webp" width="1800" height="1016" alt="The new Library page: toolbar, filters, a match list with both teams&#x27; elite skills and map thumbnails, and the selected match&#x27;s details with both rosters">
+      </a>
+        <span class="box c-gold" data-box="library.toolbar" style="left:calc(2.222% - 5px);top:calc(3.346% - 5px);width:calc(66.667% + 10px);height:calc(4.134% + 10px)"></span>
+        <span class="box c-cyan" data-box="library.filters" style="left:calc(2.222% - 5px);top:calc(9.843% - 5px);width:calc(27.889% + 10px);height:calc(2.756% + 10px)"></span>
+        <span class="box c-green" data-box="library.row" style="left:calc(2.222% - 5px);top:calc(88.484% - 5px);width:calc(66.667% + 10px);height:calc(6.299% + 10px)"></span>
+        <span class="box c-magenta" data-box="library.lord" style="left:calc(71.556% - 5px);top:calc(18.307% - 5px);width:calc(26.222% + 10px);height:calc(6.693% + 10px)"></span>
+        <span class="box c-orange" data-box="library.rosters" style="left:calc(71.444% - 5px);top:calc(33.858% - 5px);width:calc(26.333% + 10px);height:calc(55.906% + 10px)"></span>
+        <span class="box c-red" data-box="library.legacy" style="left:calc(65.111% - 5px);top:calc(95.866% - 5px);width:calc(4.000% + 10px);height:calc(1.969% + 10px)"></span>
+      </div>
+      <figcaption>The new Library. Hover the marked words to find each part on the screenshot. <a href="../../assets/releases/3.7.0/library.png" target="_blank" rel="noopener">View full size</a></figcaption>
+    </figure>
+
+    <ul class="plain">
+      <li>Every player has a copy button for their build. Right-click it for the templates menu.</li>
+      <li>Click the <img class="ico sm svg" src="../../assets/releases/3.7.0/star.svg" alt="" width="22" height="22">star in front of a match to add it to your Favorites.</li>
+      <li>Prefer the old Library? Click the <span class="hl hl-red" data-box="library.legacy" tabindex="0">Legacy layout</span> button to use the previous layout.</li>
+    </ul>
+
+    <h3>Filters</h3>
+    <p>All filters work the same way in the new layout. <span class="hl hl-cyan" data-box="library-filters.filters" tabindex="0">Active filters</span> show what they filter, with skill icons for skills and an x to clear them. In <span class="hl hl-gold" data-box="library-filters.menu" tabindex="0">the Map and Flux menus</span>, type a map, a flux or a month ("nov", "november" or "11").</p>
+    <figure class="fig wide">
+      <div class="shotbox">
+      <a class="screenshot-link" href="../../assets/releases/3.7.0/library-filters.png" target="_blank" rel="noopener" aria-label="Open screenshot at full size: The Library filters with the Map menu open: a search field and the guild halls with their thumbnails">
+        <img class="shot" loading="lazy" src="../../assets/releases/3.7.0/library-filters.webp" width="1260" height="656" alt="The Library filters with the Map menu open: a search field and the guild halls with their thumbnails">
+      </a>
+        <span class="box c-cyan" data-box="library-filters.filters" style="left:calc(3.175% - 5px);top:calc(15.244% - 5px);width:calc(83.968% + 10px);height:calc(4.268% + 10px)"></span>
+        <span class="box c-gold" data-box="library-filters.menu" style="left:calc(3.571% - 5px);top:calc(22.561% - 5px);width:calc(95.000% + 10px);height:calc(73.171% + 10px)"></span>
+      </div>
+      <figcaption>The Map menu: type to narrow the list, tick the halls you want. <a href="../../assets/releases/3.7.0/library-filters.png" target="_blank" rel="noopener">View full size</a></figcaption>
+    </figure>
+  </section>
+
+  <section id="stats">
+    <h2>Statistics page</h2>
+    <div class="rule"></div>
+    <p class="lead-in">Every match now has its own Statistics page, shown over the match&rsquo;s guild hall. <span class="hl hl-gold" data-box="stats-explore.tabs" tabindex="0">Explore and Table</span> show the same indicators in two ways.</p>
+    <figure class="fig wide">
+      <div class="shotbox">
+      <a class="screenshot-link" href="../../assets/releases/3.7.0/stats-explore.png" target="_blank" rel="noopener" aria-label="Open screenshot at full size: The Statistics page in Explore view: Interrupts landed for both guilds, the player comparison and Komugi And Meruem&#x27;s player breakdown">
+        <img class="shot" loading="lazy" src="../../assets/releases/3.7.0/stats-explore.webp" width="1920" height="1236" alt="The Statistics page in Explore view: Interrupts landed for both guilds, the player comparison and Komugi And Meruem&#x27;s player breakdown">
+      </a>
+        <span class="box c-gold" data-box="stats-explore.tabs" style="left:calc(2.396% - 5px);top:calc(15.210% - 5px);width:calc(8.125% + 10px);height:calc(2.913% + 10px)"></span>
+        <span class="box c-cyan" data-box="stats-explore.chips" style="left:calc(2.292% - 5px);top:calc(20.712% - 5px);width:calc(40.104% + 10px);height:calc(2.913% + 10px)"></span>
+        <span class="box c-violet" data-box="stats-explore.add" style="left:calc(91.979% - 5px);top:calc(20.793% - 5px);width:calc(5.625% + 10px);height:calc(2.670% + 10px)"></span>
+        <span class="box c-red" data-box="stats-explore.scope" style="left:calc(80.625% - 5px);top:calc(15.534% - 5px);width:calc(17.188% + 10px);height:calc(2.427% + 10px)"></span>
+        <span class="box c-green" data-box="stats-explore.teams" style="left:calc(2.292% - 5px);top:calc(26.537% - 5px);width:calc(44.688% + 10px);height:calc(13.754% + 10px)"></span>
+        <span class="box c-orange" data-box="stats-explore.players" style="left:calc(2.292% - 5px);top:calc(42.395% - 5px);width:calc(44.688% + 10px);height:calc(49.191% + 10px)"></span>
+        <span class="box c-magenta" data-box="stats-explore.breakdown" style="left:calc(49.896% - 5px);top:calc(26.375% - 5px);width:calc(47.917% + 10px);height:calc(16.990% + 10px)"></span>
+      </div>
+      <figcaption>Explore view: one indicator at a time, from the team totals down to a single player. <a href="../../assets/releases/3.7.0/stats-explore.png" target="_blank" rel="noopener">View full size</a></figcaption>
+    </figure>
+
+    <ul class="plain">
+      <li><span class="hl hl-cyan" data-box="stats-explore.chips" tabindex="0">Pick your indicators</span>: damage, healing, interrupts, damage prevented, knockdowns blocked and many more. Add other indicators with <span class="hl hl-violet" data-box="stats-explore.add" tabindex="0">the + Indicators button</span>. Your choice is remembered.</li>
+      <li><span class="hl hl-green" data-box="stats-explore.teams" tabindex="0">The team comparison</span> shows which guild did more, and <span class="hl hl-orange" data-box="stats-explore.players" tabindex="0">the player comparison</span> shows who did the work on each side.</li>
+      <li>Click a player for <span class="hl hl-magenta" data-box="stats-explore.breakdown" tabindex="0">their breakdown</span> of the chosen indicator: the skills behind it and the players involved.</li>
+      <li><span class="hl hl-red" data-box="stats-explore.scope" tabindex="0">Switch between Total and Per minute</span>, for the full match or a part of it.</li>
+    </ul>
+
+    <div class="fig-2 wide2">
+    <figure class="fig" style="margin:0">
+      <div class="shotbox">
+      <a class="screenshot-link" href="../../assets/releases/3.7.0/stats-table.png" target="_blank" rel="noopener" aria-label="Open screenshot at full size: Table view: every chosen indicator in columns, one row per player, with team totals">
+        <img class="shot" loading="lazy" src="../../assets/releases/3.7.0/stats-table.webp" width="1920" height="1236" alt="Table view: every chosen indicator in columns, one row per player, with team totals">
+      </a>
+      </div>
+      <figcaption>Table view: every indicator side by side. <a href="../../assets/releases/3.7.0/stats-table.png" target="_blank" rel="noopener">View full size</a></figcaption>
+    </figure>
+    <figure class="fig" style="margin:0">
+      <div class="shotbox">
+      <a class="screenshot-link" href="../../assets/releases/3.7.0/stats-picker.png" target="_blank" rel="noopener" aria-label="Open screenshot at full size: The indicator picker: every indicator, grouped by category">
+        <img class="shot" loading="lazy" src="../../assets/releases/3.7.0/stats-picker.webp" width="1920" height="1236" alt="The indicator picker: every indicator, grouped by category">
+      </a>
+      </div>
+      <figcaption>Choose your indicators from one list. <a href="../../assets/releases/3.7.0/stats-picker.png" target="_blank" rel="noopener">View full size</a></figcaption>
+    </figure>
+    </div>
+
+  </section>
+
+  <section id="spoilers">
+    <h2>No-spoiler mode in the Library and replay window</h2>
+    <div class="rule"></div>
+    <p>Hide winners, match length and stats until you finish watching. Turn it on with <span class="hl hl-gold" data-box="spoilers.toggle" tabindex="0">the Spoiler-free button</span>: <span class="hl hl-cyan" data-box="spoilers.length" tabindex="0">match lengths</span>, winners and <span class="hl hl-magenta" data-box="spoilers.aside" tabindex="0">the match facts and Lord damage</span> stay hidden.</p>
+    <figure class="fig wide">
+      <div class="shotbox">
+      <a class="screenshot-link" href="../../assets/releases/3.7.0/spoilers.png" target="_blank" rel="noopener" aria-label="Open screenshot at full size: The Library with Spoiler-free on: no winners, Hidden in the Duration column, and the selected match&#x27;s length and Lord damage hidden">
+        <img class="shot" loading="lazy" src="../../assets/releases/3.7.0/spoilers.webp" width="1800" height="1016" alt="The Library with Spoiler-free on: no winners, Hidden in the Duration column, and the selected match&#x27;s length and Lord damage hidden">
+      </a>
+        <span class="box c-gold" data-box="spoilers.toggle" style="left:calc(62.333% - 5px);top:calc(3.346% - 5px);width:calc(6.556% + 10px);height:calc(4.134% + 10px)"></span>
+        <span class="box c-cyan" data-box="spoilers.length" style="left:calc(64.889% - 5px);top:calc(16.142% - 5px);width:calc(4.222% + 10px);height:calc(79.921% + 10px)"></span>
+        <span class="box c-magenta" data-box="spoilers.aside" style="left:calc(71.444% - 5px);top:calc(12.402% - 5px);width:calc(26.333% + 10px);height:calc(12.795% + 10px)"></span>
+      </div>
+      <figcaption>Spoiler-free on: no winners, no lengths, no scores. <a href="../../assets/releases/3.7.0/spoilers.png" target="_blank" rel="noopener">View full size</a></figcaption>
+    </figure>
+    <p>Replay timelines and highlights hide anything you have not watched yet. The time bar stays at 30:00 to avoid revealing the match length.</p>
+  </section>
+
+  <section id="lord">
+    <h2>Lord damage</h2>
+    <div class="rule"></div>
+    <h3>What changed</h3>
+    <p>Updated scoring for the 28:00 rules:</p>
+    <ul class="rules scores">
+      <li><span class="pts zero">10.5 s</span><img src="../../assets/releases/3.7.0/entourage.jpg" alt="" width="28" height="28"><span><b>Entourage window</b></span></li>
+      <li><span class="pts plus">+30</span><img src="../../assets/releases/3.7.0/blind.jpg" alt="" width="28" height="28"><span><b>Misses caused by Blind or a "miss" hex</b></span></li>
+      <li><span class="pts zero">0</span><img src="../../assets/releases/3.7.0/guardian.jpg" alt="" width="28" height="28"><span><b>Blocked attacks</b>: no points</span></li>
+    </ul>
+
+
+    <h3>All the rules</h3>
+    <p>As a reminder, here is how the score is counted at 28:00:</p>
+    <ul class="rules scores">
+      <li><span class="pts plus">+1</span><img src="../../assets/releases/3.7.0/damage.png" alt="" width="28" height="28"><span>per point of damage on the enemy Lord</span></li>
+      <li><span class="pts plus">&times;0.2</span><img src="../../assets/releases/3.7.0/entourage.jpg" alt="" width="28" height="28"><span>damage within 10.5 s of his Entourage</span></li>
+      <li><span class="pts plus">+30</span><img src="../../assets/releases/3.7.0/blind.jpg" alt="" width="28" height="28"><span>per attack missed under Blind or a "miss" hex</span></li>
+      <li><span class="pts minus">&minus;50</span><img src="../../assets/releases/3.7.0/enchanted.png" alt="" width="28" height="28"><span>per enchantment on your own Lord (&minus;300 near Entourage)</span></li>
+      <li><span class="pts minus">&minus;50</span><img src="../../assets/releases/3.7.0/weapon-spell.png" alt="" width="28" height="28"><span>per weapon spell on your own Lord (&minus;300 near Entourage)</span></li>
+      <li><span class="pts zero">0</span><img src="../../assets/releases/3.7.0/protectors-defense.jpg" alt="" width="28" height="28"><span>blocked attacks and other misses</span></li>
+      <li><span class="pts zero">0</span><img src="../../assets/releases/3.7.0/life-draining.jpg" alt="" width="28" height="28"><span>life steal</span></li>
+    </ul>
+    <p>Hits count at the Lord&rsquo;s full Health. The higher score wins.</p>
+
+    <h3>In the Library</h3>
+    <p>The Library now shows each guild&rsquo;s score for every match. Click <strong>View breakdown</strong> to open the full view.</p>
+    <figure class="fig medium">
+      <div class="shotbox">
+      <a class="screenshot-link" href="../../assets/releases/3.7.0/lord-aside.png" target="_blank" rel="noopener" aria-label="Open screenshot at full size: The Lord damage scores in the Library sidebar, with the View breakdown button">
+        <img class="shot" loading="lazy" src="../../assets/releases/3.7.0/lord-aside.webp" width="1050" height="220" alt="The Lord damage scores in the Library sidebar, with the View breakdown button">
+      </a>
+      </div>
+      <figcaption>Lord damage in the Library, beside the selected match. <a href="../../assets/releases/3.7.0/lord-aside.png" target="_blank" rel="noopener">View full size</a></figcaption>
+    </figure>
+
+    <h3>The breakdown</h3>
+    <p>The new breakdown shows <span class="hl hl-gold" data-box="lord-damage.header" tabindex="0">each guild&rsquo;s score</span>, <span class="hl hl-cyan" data-box="lord-damage.race" tabindex="0">the scores over time</span> (as <span class="hl hl-green" data-box="lord-damage.toggle" tabindex="0">a race or a tug of war</span>), <span class="hl hl-orange" data-box="lord-damage.panel" tabindex="0">damage types, life steal and armour penetration</span> and <span class="hl hl-magenta" data-box="lord-damage.prevented" tabindex="0">damage prevented</span> by the other guild.</p>
+    <p>Turn on <span class="hl hl-red" data-box="lord-damage.possible" tabindex="0">Show estimated damage without protection</span> to add <span class="hl hl-violet" data-box="lord-damage.dotted" tabindex="0">a dotted line for each guild</span>: the score it could have reached if the other guild had not protected its Lord with blocks, armour or damage reduction. In the last mAT final, hdm would have reached about 39,610 instead of 24,563, and HC about 37,680 instead of 21,410.</p>
+    <figure class="fig wide">
+      <div class="shotbox">
+      <a class="screenshot-link" href="../../assets/releases/3.7.0/lord-damage.png" target="_blank" rel="noopener" aria-label="Open screenshot at full size: The Lord damage breakdown for HC vs hdm, mAT Finals: both scores, the score race with the estimated damage without protection as dotted lines, and each guild&#x27;s damage and prevention panels">
+        <img class="shot" loading="lazy" src="../../assets/releases/3.7.0/lord-damage.webp" width="1920" height="1321" alt="The Lord damage breakdown for HC vs hdm, mAT Finals: both scores, the score race with the estimated damage without protection as dotted lines, and each guild&#x27;s damage and prevention panels">
+      </a>
+        <span class="box c-gold" data-box="lord-damage.header" style="left:calc(2.292% - 5px);top:calc(19.379% - 5px);width:calc(95.521% + 10px);height:calc(9.387% + 10px)"></span>
+        <span class="box c-cyan" data-box="lord-damage.race" style="left:calc(3.021% - 5px);top:calc(31.643% - 5px);width:calc(88.750% + 10px);height:calc(41.635% + 10px)"></span>
+        <span class="box c-green" data-box="lord-damage.toggle" style="left:calc(13.854% - 5px);top:calc(31.794% - 5px);width:calc(9.479% + 10px);height:calc(2.271% + 10px)"></span>
+        <span class="box c-red" data-box="lord-damage.possible" style="left:calc(3.438% - 5px);top:calc(36.488% - 5px);width:calc(16.354% + 10px);height:calc(2.120% + 10px)"></span>
+        <span class="box c-violet" data-box="lord-damage.dotted" style="left:calc(87.083% - 5px);top:calc(45.420% - 5px);width:calc(6.667% + 10px);height:calc(4.542% + 10px)"></span>
+        <span class="box c-orange" data-box="lord-damage.panel" style="left:calc(3.021% - 5px);top:calc(75.549% - 5px);width:calc(45.625% + 10px);height:calc(24.451% + 10px)"></span>
+        <span class="box c-magenta" data-box="lord-damage.prevented" style="left:calc(25.417% - 5px);top:calc(85.390% - 5px);width:calc(23.229% + 10px);height:calc(14.610% + 10px)"></span>
+      </div>
+      <figcaption>The score race of the last mAT final, with the estimated damage without protection. <a href="../../assets/releases/3.7.0/lord-damage.png" target="_blank" rel="noopener">View full size</a></figcaption>
+    </figure>
+
+    <h3>Skills on the Lords</h3>
+    <p>Every skill cast on a Lord is listed at the caster&rsquo;s rank, with <span class="hl hl-gold" data-box="lord-skills.costs" tabindex="0">the damage it prevented and its score benefit</span>. Each cast takes <img class="ico sm" src="../../assets/releases/3.7.0/enchanted.png" alt="" width="22" height="22"><b>&minus;50</b> off the score, so the score benefit is the points the skill saved minus those casts. In the same final:</p>
+    <ul class="plain">
+      <li><img class="ico sm" src="../../assets/releases/3.7.0/shield-of-deflection.jpg" alt="" width="22" height="22"><span class="hl hl-violet" data-box="lord-skills.sod" tabindex="0">Shield of Deflection</span> on hdm&rsquo;s Lord, 42 casts: about 10,060 damage prevented, a score benefit of about +7,960 after <img class="ico sm" src="../../assets/releases/3.7.0/enchanted.png" alt="" width="22" height="22"><b>42 &times; &minus;50 = &minus;2,100</b>.</li>
+      <li><img class="ico sm" src="../../assets/releases/3.7.0/shield-of-regeneration.jpg" alt="" width="22" height="22"><span class="hl hl-cyan" data-box="lord-skills.sor" tabindex="0">Shield of Regeneration</span> on HC&rsquo;s Lord, 33 casts: +43 armour, about 8,070 damage prevented, a score benefit of about +6,400 after <img class="ico sm" src="../../assets/releases/3.7.0/enchanted.png" alt="" width="22" height="22"><b>33 &times; &minus;50 = &minus;1,650</b>.</li>
+    </ul>
+    <figure class="fig wide">
+      <div class="shotbox">
+      <a class="screenshot-link" href="../../assets/releases/3.7.0/lord-skills.png" target="_blank" rel="noopener" aria-label="Open screenshot at full size: Skills on the lords for HC vs hdm: each guild&#x27;s damage by skill, then the skills cast on its own Lord with cost, damage prevented and score benefit">
+        <img class="shot" loading="lazy" src="../../assets/releases/3.7.0/lord-skills.webp" width="1860" height="629" alt="Skills on the lords for HC vs hdm: each guild&#x27;s damage by skill, then the skills cast on its own Lord with cost, damage prevented and score benefit">
+      </a>
+        <span class="box c-violet" data-box="lord-skills.sod" style="left:calc(1.505% - 5px);top:calc(62.639% - 5px);width:calc(47.419% + 10px);height:calc(4.134% + 10px)"></span>
+        <span class="box c-cyan" data-box="lord-skills.sor" style="left:calc(51.290% - 5px);top:calc(62.639% - 5px);width:calc(47.419% + 10px);height:calc(4.134% + 10px)"></span>
+        <span class="box c-gold" data-box="lord-skills.costs" style="left:calc(1.505% - 5px);top:calc(55.008% - 5px);width:calc(47.419% + 10px);height:calc(3.816% + 10px)"></span>
+      </div>
+      <figcaption>Skills on the Lords: what each protection was worth, after the points its casts took off. <a href="../../assets/releases/3.7.0/lord-skills.png" target="_blank" rel="noopener">View full size</a></figcaption>
+    </figure>
+
+    <p>The replay&rsquo;s Aggressiveness panel is now called Lord damage. Fixed casts on a guild&rsquo;s own Lord appearing under the other team, which could be confusing.</p>
+  </section>
+
+  <section id="tours">
+    <h2>Tours and search</h2>
+    <div class="rule"></div>
+    <h3>Search <span class="key">Ctrl+F</span></h3>
+    <p>With more tools in the program, finding the right panel can be difficult. We added <span class="hl hl-gold" data-box="search.bar" tabindex="0">a search bar</span> in the replay window. Press <span class="key">Ctrl+F</span> and type what you are looking for. For example, search for "lord damage" or "28 min" to open the Lord damage panel.</p>
+    <figure class="fig wide">
+      <div class="shotbox">
+      <a class="screenshot-link" href="../../assets/releases/3.7.0/search.png" target="_blank" rel="noopener" aria-label="Open screenshot at full size: The replay window&#x27;s ribbon with the search bar and the tour card explaining it">
+        <img class="shot" loading="lazy" src="../../assets/releases/3.7.0/search.webp" width="1040" height="314" alt="The replay window&#x27;s ribbon with the search bar and the tour card explaining it">
+      </a>
+        <span class="box c-gold" data-box="search.bar" style="left:calc(43.942% - 5px);top:calc(0.318% - 5px);width:calc(36.058% + 10px);height:calc(10.191% + 10px)"></span>
+        <span class="box c-cyan" data-box="search.card" style="left:calc(43.558% - 5px);top:calc(15.287% - 5px);width:calc(37.115% + 10px);height:calc(42.675% + 10px)"></span>
+      </div>
+      <figcaption>The search bar, on the right of the ribbon, during the replay tour. <a href="../../assets/releases/3.7.0/search.png" target="_blank" rel="noopener">View full size</a></figcaption>
+    </figure>
+
+    <h3>Tours</h3>
+    <p>Added short tours of the Library and replay controls to show the main features of GW Observer. <span class="hl hl-gold" data-box="tour-card.card" tabindex="0">A card offers the tour</span> the first time. You can restart the tours at any time from <strong>Help &gt; Take the tour again</strong>.</p>
+    <figure class="fig wide">
+      <div class="shotbox">
+      <a class="screenshot-link" href="../../assets/releases/3.7.0/tour-card.png" target="_blank" rel="noopener" aria-label="Open screenshot at full size: The Library with the card offering a quick tour: Show me, Later, No thanks">
+        <img class="shot" loading="lazy" src="../../assets/releases/3.7.0/tour-card.webp" width="1600" height="840" alt="The Library with the card offering a quick tour: Show me, Later, No thanks">
+      </a>
+        <span class="box c-gold" data-box="tour-card.card" style="left:calc(41.250% - 5px);top:calc(30.000% - 5px);width:calc(17.812% + 10px);height:calc(12.857% + 10px)"></span>
+      </div>
+      <figcaption>The tour starts only if you want it. <a href="../../assets/releases/3.7.0/tour-card.png" target="_blank" rel="noopener">View full size</a></figcaption>
+    </figure>
+  </section>
+
+  <section id="halls">
+    <h2>Guild halls</h2>
+    <div class="rule"></div>
+    <p>Added lighting closer to the game and many asset animations and particle effects across all 16 halls, including waterfalls, lava and teleporters. Animations follow replay pauses, speed changes and jumps.</p>
+  </section>
+
+  <section id="flux">
+    <h2>December Flux: Parting Gift</h2>
+    <div class="rule"></div>
+    <p><img class="ico sm" src="../../assets/releases/3.7.0/flux.png" alt="" width="22" height="22">Updated the app to correctly handle the flux, including Gift of Battle models and animations. Healing and Burning from the gift are now included in the statistics and attributed to the correct player.</p>
+  </section>
+
+  <section id="other">
+    <h2>Other improvements</h2>
+    <div class="rule"></div>
+    <ul class="plain">
+      <li>In rare cases, a match recording could start after the first flag pickup, causing incorrect flag colours and models on the map. This happened in the hdm vs HC final of the last mAT and is now fixed.</li>
+      <li><img class="ico sm" src="../../assets/releases/3.7.0/protective-was-kaolai.jpg" alt="" width="22" height="22">Ritualist item spell effects now disappear when the urn is dropped or replaced by a flag. Previously, effects such as Protective Was Kaolai could remain on the player after the ashes were dropped.</li>
+      <li>Fixed a rare issue where enchantment removal could remove the wrong enchantment from a target when both the enchantment and removal arrived in the same frame.</li>
+      <li>Henchmen now show a head icon instead of an elite skill. Skill tooltips show names in bold and mark elite skills.</li>
+      <li><span class="key">Ctrl+F</span> no longer toggles Fog of War. An empty Library now shows "No matches yet".</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>Thanks to everyone who tested the update and reported problems. Keep sending us your feedback!</p>
+    <p class="legal">GW Observer is an unofficial fan project, not affiliated with ArenaNet&reg; or NCsoft&reg;. Guild Wars&reg; and all related assets are trademarks of NCSOFT Corporation. All rights reserved.</p>
+  </footer>
+
+</div>
+
+<script>
+  // Hovering a marked phrase lights up its box on the screenshot, and the other way round.
+  document.querySelectorAll('[data-box]').forEach(function (el) {
+    var key = el.getAttribute('data-box');
+    function set(on) {
+      document.querySelectorAll('[data-box="' + key + '"]').forEach(function (m) { m.classList.toggle('on', on); });
+    }
+    el.addEventListener('mouseenter', function () { set(true); });
+    el.addEventListener('mouseleave', function () { set(false); });
+    el.addEventListener('focus', function () { set(true); });
+    el.addEventListener('blur', function () { set(false); });
+  });
+</script>
+</body>
+</html>
